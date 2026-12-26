@@ -17,7 +17,7 @@ export function trackConversion<N extends Name>(event:N,properties:Properties<N>
 export function sanitizeAnalyticsUrl(value:string):string|null{
   try{
     const url=new URL(value,"https://bag-relay-opal.vercel.app");
-    if(/^\/(?:api(?:\/|$)|pay(?:\/|$)|payment-return(?:\/|$))/.test(url.pathname))return null;
+    if(/^\/(?:api(?:\/|$)|pay(?:\/|$)|payment-return(?:\/|$)|ops(?:\/|$)|track(?:\/|$))/.test(url.pathname))return null;
     url.search="";url.hash="";return url.href;
   }catch{return null;}
 }
