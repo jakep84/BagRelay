@@ -1,0 +1,64 @@
+# BagRelay
+
+Independent airport item retrieval and last-mile delivery for Ronald Reagan Washington National Airport (DCA) and Washington Dulles International Airport (IAD).
+
+BagRelay provides free recovery guidance and a planned paid delivery service for property that has already been located and authorized for release. It is not affiliated with or endorsed by MWAA, TSA or any airline.
+
+## Run locally
+
+Node.js 22 or newer.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. The launch preview works without external credentials: the quote calculator, lost-property finder, airport pages and guides are usable. Quote submission and payments are intentionally off.
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## What's included in v0.1
+
+- Responsive home page, two airport landing pages, four service pages, prices and partnership pages.
+- Interactive recovery office finder and delivery cost estimator. Prices are planning estimates, not guarantees.
+- Ten original, sourced guides with unique URLs, metadata, cross-links and official sources.
+- Sitemap, robots rules, canonical URLs, Open Graph image and Article structured data. Indexing defaults to off until a canonical domain is set.
+- Validated quote intake API and isolated Supabase schema. No customer information is accepted by default.
+- Sandbox-only Stripe Checkout for manually approved quotes, signed webhook with idempotent status transitions. No live checkout or dispatch.
+- A 60-topic initial SEO roadmap in [docs/content-roadmap.md](docs/content-roadmap.md).
+- Setup and launch verification in [docs/launch-checklist.md](docs/launch-checklist.md).
+
+## Deploy as a preview
+
+1. Import this repository into Vercel as a Next.js project.
+2. Set `SITE_URL` to the exact intended canonical HTTPS origin. For a preview, keep `SITE_INDEXABLE=false`.
+3. Keep `BOOKINGS_ENABLED=false` and `PAYMENTS_ENABLED=false`.
+4. Deploy. Run the local build and visit the public preview before proceeding.
+
+Use `.env.example` as the configuration reference. Never commit credentials. Mark server secrets as sensitive Vercel environment variables; do not prefix them with `NEXT_PUBLIC_`.
+
+## Secure test setup
+
+Create a dedicated Supabase development project, review and run `db/bootstrap.sql` from its SQL editor, then set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in local or protected test environment variables. Prefer the server-only secret key. The table and RPC explicitly revoke anonymous and authenticated access. Verify RLS and privilege grants in that project. Do not apply to unrelated databases.
+
+Create a separate Stripe sandbox and use a restricted key with permissions for Checkout Session creation and retrieval. Set `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in the protected test environment. The code rejects live keys and live events. For development only, set `BOOKINGS_ENABLED=true` and then `PAYMENTS_ENABLED=true` after the database is configured. Never expose a configured staging intake to untrusted public traffic before protective controls are added.
+
+In Stripe configure the signed webhook endpoint `/api/stripe-webhook` for:
+
+- `checkout.session.completed`
+- `checkout.session.async_payment_succeeded`
+- `checkout.session.async_payment_failed`
+
+A successful checkout redirect is not proof of payment. Fulfillment is manual and only after the database shows paid and the operational review is complete. The handler verifies the signature, session identity, amount, currency and payment state. Refunds and disputes require manual review in Stripe.
+
+To test an approved quote: submit a fake quote in the protected environment, inspect the request in Supabase, use `node scripts/quote-code.mjs` to generate a random private customer code and hash, then update that specific requested row in the Supabase dashboard. Set `status=approved`, `approved_amount_cents`, `payment_token_hash`, and `payment_token_expires_at` to a short future time. Store only its hash; share the code securely with the test customer. Open `/pay`, enter the code and use Stripe sandbox payment data. Verify that the signed webhook updates the correct database row. If the Checkout Session has expired, do not reuse or reset it for payment without an operator reconciliation.
+
+## Production limitations
+
+v0.1 is intentionally a development preview. Do not accept public payments or dispatch couriers until airport approvals, insurance, customer privacy notices, anti-spam protection, secure operations, customer communications and any applicable transportation rules have been confirmed. The test payment code rejects live Stripe keys. There is no driver platform, automatic quote approval, live payment activation, order tracking, tax calculation, automated customer messaging or refund automation.
+
+The database and Stripe integration are prepared in source but have not been connected to live accounts or tested end-to-end. See the launch checklist for required validation.
