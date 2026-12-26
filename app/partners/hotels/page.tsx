@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {PageHeader} from "@/components/Shell";
+import {seo} from "@/lib/metadata";
+export const metadata=seo("Hotel lost property and airport delivery partnerships","Planned authorized retrieval and baggage delivery service for hotels and concierges in the Washington DC region.","/partners/hotels");
+export default function Page(){return <><PageHeader eyebrow="For hotels and concierges" title="Help guests get their belongings back." description="A proposed local delivery partner for confirmed airport baggage and hotel lost property."/><section className="section"><div className="wrap grid-3">{[["Guest luggage delivery","Arrange pickup after an airline or airport has confirmed release."],["Forgotten hotel items","Coordinate authorized returns or packaging and shipment."],["Clear handoff","Use agreed recipient details and proof of delivery."]].map(([a,b])=><div className="card" key={a}><h3>{a}</h3><p>{b}</p></div>)}</div><div className="wrap" style={{marginTop:25}}><Link className="button" href="/quote">Explore the quote workflow ↗</Link><p className="fine">Partner onboarding and billing are not open yet.</p></div></section></>;}

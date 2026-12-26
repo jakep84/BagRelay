@@ -1,0 +1,5 @@
+import Link from "next/link";
+import {PageHeader} from "@/components/Shell";
+import {seo} from "@/lib/metadata";
+export const metadata=seo("Airline and baggage-handler partnerships","Planned airport luggage delivery partnerships for airlines and ground handlers at DCA and IAD.","/partners/airlines");
+export default function Page(){return <><PageHeader eyebrow="For airline and ground handling teams" title="A local last-mile recovery partner." description="BagRelay is developing a courier workflow for authorized baggage deliveries in the Washington DC region."/><section className="section"><div className="wrap reading"><h2>Proposed operational model</h2><p>Consolidated routes, documented handoffs and recipient confirmation, subject to a formal operating agreement, airport approval where needed, appropriate insurance and capacity validation.</p><p>We do not represent any airline or handle checked bags without its authorization. Existing airline delivery arrangements take priority.</p><Link className="button" href="/quote">View the customer workflow ↗</Link></div></section></>;}

@@ -1,0 +1,7 @@
+"use client";
+import {useState,type FormEvent} from "react";
+export function PayForm({enabled}:{enabled:boolean}){
+ const [token,setToken]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const res=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:token.trim()})});const body=await res.json();if(!res.ok)throw new Error(body.error);const url=new URL(body.url);if(url.protocol!=="https:"||url.hostname!=="checkout.stripe.com")throw new Error("Invalid checkout destination.");window.location.assign(url.href);}catch(err){setError(err instanceof Error?err.message:"Checkout unavailable.");setBusy(false);}}
+ return <form className="card" onSubmit={submit}><h2 style={{fontSize:26}}>Approved quote checkout</h2><p className="notice">{enabled?"Sandbox test only. No real payments are accepted.":"Payment is disabled in the launch preview."}</p><div className="field"><label htmlFor="token">Approved quote code</label><input id="token" value={token} disabled={!enabled} autoComplete="off" maxLength={64} required onChange={e=>setToken(e.target.value)} /></div>{error&&<p role="alert" className="error">{error}</p>}<button type="submit" disabled={!enabled||busy} className="button full">{busy?"Opening checkout…":"Open secure sandbox checkout"}</button></form>;
+}

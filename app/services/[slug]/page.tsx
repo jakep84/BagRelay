@@ -1,0 +1,15 @@
+import {notFound} from "next/navigation";
+import Link from "next/link";
+import {PageHeader,FinalCTA} from "@/components/Shell";
+import {seo} from "@/lib/metadata";
+const services={
+"luggage-retrieval":{title:"Forgotten luggage retrieval",description:"Authorized pickup of luggage confirmed by an airport or airline.",steps:["Contact the airline baggage office or airport lost and found, depending on where you left your bag.","Confirm it has been found and that the office will release it to an authorized courier.","Request an estimate with your destination and item count."]},
+"lost-item-recovery":{title:"Lost item pickup and delivery",description:"Retrieve confirmed personal belongings through the responsible office’s release process.",steps:["Use the free finder to identify whether the airport, airline or TSA is responsible.","Follow the official instructions for proof of ownership and written authorization.","Arrange local delivery or eligible shipment after release is confirmed."]},
+"same-day-delivery":{title:"Priority airport luggage delivery",description:"Request expedited delivery when pickup permissions, office hours and courier availability allow.",steps:["Confirm the item is ready for pickup before requesting priority service.","Provide the destination city and ZIP code to help estimate travel time.","Agree on the final fee and delivery window; same-day service is not guaranteed."]},
+"shipping":{title:"Retrieve and ship recovered belongings",description:"Arrange authorized pickup, appropriate packaging and shipment to an address outside our local service area.",steps:["Confirm third-party release and ask whether the airport already offers a direct shipping option.","Request a quote that accounts for item size, packaging, declared value and carrier restrictions.","Agree on shipping fees and tracking before dispatch."]}
+};
+type Slug=keyof typeof services;
+export const dynamicParams=false;
+export function generateStaticParams(){return Object.keys(services).map(slug=>({slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services[slug as Slug];return s?seo(s.title,s.description,"/services/"+slug):{};}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const s=services[slug as Slug];if(!s)notFound();return <><PageHeader eyebrow="Airport baggage services" title={s.title} description={s.description}/><section className="section"><div className="wrap grid-2"><div className="card"><h2 style={{fontSize:28}}>What to do first</h2><ol style={{listStyle:"decimal",paddingLeft:20}}>{s.steps.map(step=><li key={step} style={{margin:"15px 0"}}>{step}</li>)}</ol><Link className="text-link" href="/finder">Find the official recovery office ↗</Link></div><div className="card"><h2 style={{fontSize:28}}>Choose your airport</h2><div className="link-list" style={{marginTop:15}}><Link href="/airports/dca">Reagan National (DCA) <span>↗</span></Link><Link href="/airports/iad">Dulles International (IAD) <span>↗</span></Link></div></div></div></section><FinalCTA/></>;}
