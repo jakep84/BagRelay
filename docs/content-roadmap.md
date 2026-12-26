@@ -17,20 +17,32 @@ Purpose: practical independent recovery instructions and conversion into authori
 | Lost vs delayed vs forgotten baggage | /guides/lost-delayed-forgotten-baggage | /finder |
 | Get recovered airport luggage delivered to your hotel | /guides/airport-luggage-to-hotel | /services/same-day-delivery |
 
-## Remaining 50 topics (draft only, not indexed)
+## Added in v0.1.1 (10 additional source-checked articles)
+
+| Topic | Canonical guide |
+|---|---|
+| Airport Lost & Found closed | /guides/airport-lost-found-closed |
+| TSA checkpoint recovery at DCA and IAD | /guides/tsa-lost-and-found-dca-iad |
+| Phone left on airplane | /guides/left-phone-on-airplane |
+| American Airlines lost property | /guides/american-airlines-lost-and-found |
+| United Airlines delayed bag tracing | /guides/united-airlines-delayed-baggage |
+| Delta delayed baggage | /guides/delta-delayed-baggage |
+| Missing baggage report checklist | /guides/baggage-claim-checklist |
+| Delayed baggage fee refund | /guides/baggage-fee-refund-delayed |
+| Find My item sharing for airlines | /guides/airtag-lost-baggage |
+| Bag sent to wrong airport | /guides/bag-sent-to-wrong-airport |
+
+## Remaining 40 topics (draft only, not indexed)
 
 ### Airport-specific and authorization, high priority
 11. DCA property release form: preparing an authorized pickup (expand existing authorization guide if intent overlaps).
 12. IAD third-party baggage release: verified rules once confirmed.
-13. What to do when airport Lost & Found is closed.
 14. Terminal vs airline lost property: routing guide.
 15. Recovering items from Dulles after leaving Washington DC.
 16. What happens to unclaimed luggage at regional airports.
 17. DCA to Dulles lost baggage transfer: when authorized and applicable.
-18. TSA checkpoint lost and found for DCA and IAD.
 
 ### Personal belongings
-19. Phone left on an airplane.
 20. Lost passport at an airport (official government guidance only).
 21. Lost wallet at an airport.
 22. Recovering a forgotten backpack.
@@ -41,12 +53,9 @@ Purpose: practical independent recovery instructions and conversion into authori
 27. Recovered medical or assistive equipment (no medical advice, verify handling requirements).
 
 ### Airline-specific
-28. American Airlines lost and found.
 29. American Airlines delayed baggage.
 30. United Airlines lost and found.
-31. United Airlines delayed baggage.
 32. Delta Air Lines lost and found.
-33. Delta delayed baggage.
 34. Southwest lost and found.
 35. JetBlue lost and found.
 36. International carrier baggage recovery at IAD.
@@ -63,11 +72,7 @@ Purpose: practical independent recovery instructions and conversion into authori
 
 ### Traveler education
 45. What happens after an airline declares luggage lost?
-46. How to file a missing baggage report.
-47. Refunds for significantly delayed checked baggage.
 48. Eligible incidental expenses when checked bags are delayed.
-49. Using an AirTag or compatible tracker during baggage recovery.
-50. Bag sent to the wrong airport.
 51. Should you wait at the airport for delayed luggage?
 52. Travel insurance and lost baggage.
 53. Why luggage goes missing during connections.
@@ -83,7 +88,7 @@ Purpose: practical independent recovery instructions and conversion into authori
 
 ## Publication cadence
 
-Target 10 additional pieces in January, 15 in February, 15 in March and 10 in April 2027, once ready and validated. Each guide must have useful, distinct intent and verified official sources, not artificially inflated word counts. Prioritize local commercial intent before national claim-related traffic. Track page-level impressions, clicks, paid-quote leads and conversions.
+Target 10 additional pieces per month from January through April 2027, once ready and validated. Each guide must have useful, distinct intent and verified official sources, not artificially inflated word counts. Prioritize local commercial intent before national claim-related traffic. Track page-level impressions, clicks, paid-quote leads and conversions.
 
 ## Research to refresh
 

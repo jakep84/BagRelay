@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
-import Link from "next/link";
+import {QuoteLink} from "./QuoteLink";
+import {trackConversion} from "@/lib/analytics";
 import {airports,airlines,tsaUrl,type AirportCode} from "@/lib/airports";
 type Place="terminal"|"plane"|"tsa"|"baggage"|"other";
 export function Finder(){const [airport,setAirport]=useState<AirportCode>("DCA");const [place,setPlace]=useState<Place>("terminal");const [airline,setAirline]=useState("0");const a=airports[airport],carrier=airlines[Number(airline)];
@@ -8,6 +9,6 @@ const details=place==="terminal"?{title:a.short+" Lost & Found",text:a.office+".
 return <div className="card"><div className="field"><label htmlFor="finder-airport">Airport</label><select id="finder-airport" value={airport} onChange={e=>setAirport(e.target.value as AirportCode)}><option value="DCA">Reagan National (DCA)</option><option value="IAD">Dulles (IAD)</option></select></div>
 <div className="field"><label htmlFor="finder-location">Where did you last have the item?</label><select id="finder-location" value={place} onChange={e=>setPlace(e.target.value as Place)}><option value="terminal">Terminal or common area</option><option value="plane">Airplane or airline gate</option><option value="tsa">TSA security checkpoint</option><option value="baggage">Checked luggage</option><option value="other">Taxi, hotel or other operator</option></select></div>
 {(place==="plane"||place==="baggage")&&<div className="field"><label htmlFor="finder-airline">Airline</label><select id="finder-airline" value={airline} onChange={e=>setAirline(e.target.value)}>{airlines.map((a,i)=><option key={a.name} value={i}>{a.name}</option>)}<option value="-1">Other airline / unsure</option></select></div>}
-<div className="status-card" aria-live="polite"><p className="eyebrow">Your next step</p><strong>{details.title}</strong><p>{details.text}</p><a className="button secondary" href={details.url} target="_blank" rel="noreferrer">Open official resource ↗</a></div>
-<div className="info">Already confirmed that your item is found and can be released? <Link className="text-link" href={`/quote?airport=${airport}`}>Estimate delivery ↗</Link></div>
+<div className="status-card" aria-live="polite"><p className="eyebrow">Your next step</p><strong>{details.title}</strong><p>{details.text}</p><a className="button secondary" href={details.url} onClick={()=>trackConversion("official_resource_opened",{airport,place})} target="_blank" rel="noreferrer">Open official resource ↗</a></div>
+<div className="info">Already confirmed that your item is found and can be released? <QuoteLink source="finder" className="text-link" href={`/quote?airport=${airport}`}>Estimate delivery ↗</QuoteLink></div>
 <p className="fine">This free tool does not file a report, search airport records or guarantee recovery. BagRelay is not an official lost and found office.</p></div>;}

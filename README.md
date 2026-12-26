@@ -21,12 +21,12 @@ npm test
 npm run build
 ```
 
-## What's included in v0.1
+## What's included in v0.1.1
 
 - Responsive home page, two airport landing pages, four service pages, prices and partnership pages.
 - Interactive recovery office finder and delivery cost estimator. Prices are planning estimates, not guarantees.
-- Ten original, sourced guides with unique URLs, metadata, cross-links and official sources.
-- Sitemap, robots rules, canonical URLs, Open Graph image and Article structured data. Indexing defaults to off until a canonical domain is set.
+- Twenty original, sourced guides with unique URLs, metadata, cross-links and official sources.
+- Sitemap, robots rules, canonical URLs, Open Graph image and Article structured data. The production canonical fallback is the current public Vercel alias. Set SITE_URL when a custom domain is chosen; indexing remains off until launch.
 - Validated quote intake API and isolated Supabase schema. No customer information is accepted by default.
 - Sandbox-only Stripe Checkout for manually approved quotes, signed webhook with idempotent status transitions. No live checkout or dispatch.
 - A 60-topic initial SEO roadmap in [docs/content-roadmap.md](docs/content-roadmap.md).
@@ -40,6 +40,15 @@ npm run build
 4. Deploy. Run the local build and visit the public preview before proceeding.
 
 Use `.env.example` as the configuration reference. Never commit credentials. Mark server secrets as sensitive Vercel environment variables; do not prefix them with `NEXT_PUBLIC_`.
+
+## Optional analytics and v0.1.1 changes
+
+- The estimate link preserves airport, delivery type, approximate mileage, item count and priority. The quote page has a live single-state summary. Estimated mileage is not a confirmed or stored quote; the operator verifies distance and fees.
+- Twenty guides are searchable by topic, with internal links and official sources.
+- Original generated illustrative airport/delivery photography is optimized locally; it does not depict actual BagRelay customers or operations.
+- To activate optional Web Analytics, enable Vercel Web Analytics on the connected project and set `NEXT_PUBLIC_ANALYTICS_ENABLED=true` for production, then redeploy. The default is off. For a plan supporting custom events, also set `NEXT_PUBLIC_CUSTOM_EVENTS_ENABLED=true`. Do not upgrade a plan without approval.
+- Conversion events: `estimate_request`, `official_resource_opened`, `quote_cta_clicked`, `quote_request_accepted`. The last requires a successful API response, not just a button click. No personal values or payment codes are sent as event properties. URLs are stripped of query/fragment and sensitive payment/API routes excluded.
+- Verify pricing continuity, privacy, conversion events and the production canonical before enabling indexing or intake. See [Vercel's analytics setup](https://vercel.com/docs/analytics/quickstart) and [custom events](https://vercel.com/docs/analytics/custom-events).
 
 ## Secure test setup
 
@@ -59,6 +68,6 @@ To test an approved quote: submit a fake quote in the protected environment, ins
 
 ## Production limitations
 
-v0.1 is intentionally a development preview. Do not accept public payments or dispatch couriers until airport approvals, insurance, customer privacy notices, anti-spam protection, secure operations, customer communications and any applicable transportation rules have been confirmed. The test payment code rejects live Stripe keys. There is no driver platform, automatic quote approval, live payment activation, order tracking, tax calculation, automated customer messaging or refund automation.
+v0.1.1 is intentionally a development preview. Do not accept public payments or dispatch couriers until airport approvals, insurance, customer privacy notices, anti-spam protection, secure operations, customer communications and any applicable transportation rules have been confirmed. The test payment code rejects live Stripe keys. There is no driver platform, automatic quote approval, live payment activation, order tracking, tax calculation, automated customer messaging or refund automation.
 
 The database and Stripe integration are prepared in source but have not been connected to live accounts or tested end-to-end. See the launch checklist for required validation.

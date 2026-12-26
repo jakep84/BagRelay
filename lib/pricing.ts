@@ -9,3 +9,16 @@ export function estimate(input:QuoteInputs) {
   const priority=input.priority?35:0;
   return {base,extraMiles, mileage:extraMiles*2,extraBags,priority,total:base+extraMiles*2+extraBags+priority};
 }
+
+export type QuoteParams = Record<string,string|string[]|undefined>;
+function scalar(value:QuoteParams[string]) {return typeof value==="string"?value:undefined;}
+export function parseQuoteParams(q:QuoteParams):QuoteInputs {
+  const airport=scalar(q.airport)==="IAD"?"IAD":"DCA";
+  const miles=scalar(q.distance), count=scalar(q.bags);
+  const distance=miles?.trim()?Number(miles):NaN;
+  const bags=count?.trim()?Number(count):NaN;
+  return {airport,distance:Number.isFinite(distance)&&distance>=0&&distance<=100?distance:10,bags:Number.isInteger(bags)&&bags>=1&&bags<=10?bags:1,priority:scalar(q.priority)==="true",type:scalar(q.type)==="shipping"?"shipping":"local"};
+}
+export function quoteHref(input:QuoteInputs) {
+  return "/quote?"+new URLSearchParams({airport:input.airport,type:input.type,distance:String(input.distance),bags:String(input.bags),priority:String(input.priority)}).toString();
+}
